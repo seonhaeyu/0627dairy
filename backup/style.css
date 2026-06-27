@@ -1,0 +1,274 @@
+/* style.css - 예쁘고 따뜻한 감성 테마 */
+:root {
+    --primary-color: #48bb78;
+    --primary-hover: #38a169;
+    --bg-color: #f0fdf4; /* 아주 연한 녹색 바탕 */
+    --card-bg: #ffffff;
+    --text-color: #2d3748;
+    --border-color: #e2e8f0;
+}
+
+body {
+    font-family: 'Gowun Dodum', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.app-header {
+    background-color: var(--card-bg);
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid var(--border-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.app-header h1 {
+    margin: 0 0 15px 0;
+    color: #2f855a;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.nav-btn {
+    padding: 10px 20px;
+    border: 1px solid var(--border-color);
+    background-color: #f7fafc;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    color: #4a5568;
+    transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+    background-color: #edf2f7;
+}
+
+.nav-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.app-main {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+}
+
+.view { display: block; animation: fadeIn 0.4s ease; }
+.hidden { display: none !important; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+    color: #2d3748;
+    border-bottom: 2px dashed var(--border-color);
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.form-group { margin-bottom: 25px; }
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #4a5568;
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.emotion-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.emotion-selector label {
+    background-color: #f7fafc;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.emotion-selector label:hover {
+    background-color: #edf2f7;
+}
+
+.emotion-selector input[type="radio"] {
+    accent-color: var(--primary-color);
+    margin: 0;
+}
+
+.submit-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: inherit;
+    width: 100%;
+    transition: background-color 0.2s;
+    box-shadow: 0 4px 6px rgba(72, 187, 120, 0.3);
+}
+
+.submit-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.submit-btn:disabled {
+    background-color: #a0aec0;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+#ai-response-area {
+    margin-top: 30px;
+    background-color: #ebf8ff;
+    border: 2px solid #bee3f8;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+#ai-response-area h3 {
+    margin-top: 0;
+    color: #2b6cb0;
+}
+
+.ai-message {
+    font-size: 17px;
+    line-height: 1.6;
+    color: #2c5282;
+}
+
+/* 선생님 대시보드 전용 스타일 */
+.dashboard-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.dashboard-controls button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#refresh-dashboard-btn {
+    background-color: #4299e1;
+    color: white;
+}
+
+.danger-btn {
+    background-color: #e53e3e;
+    color: white;
+}
+
+.stats-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    background-color: #fffaf0;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #feebc8;
+    margin-bottom: 30px;
+}
+
+.stat-item {
+    background-color: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    border: 1px solid #feebc8;
+    font-size: 14px;
+}
+
+.diary-card {
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.diary-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.student-name {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.diary-date {
+    color: #718096;
+    font-size: 14px;
+}
+
+.diary-emotion {
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #dd6b20;
+}
+
+.diary-text {
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.settings-desc {
+    background-color: #fffaf0;
+    padding: 15px;
+    border-left: 4px solid #ed8936;
+    border-radius: 4px;
+    line-height: 1.5;
+}

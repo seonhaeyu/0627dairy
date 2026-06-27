@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 공감 일기장</title>
+    <!-- 구글 폰트 적용 (아이들이 보기 편안한 귀여운 폰트) -->
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>🌱 AI 공감 일기장</h1>
+        <nav>
+            <button class="nav-btn active" data-target="student-view">학생 일기쓰기</button>
+            <button class="nav-btn" data-target="teacher-view">선생님 대시보드</button>
+            <button class="nav-btn" data-target="settings-view">설정 (API Key)</button>
+        </nav>
+    </header>
+
+    <main class="app-main">
+        <!-- 1. 학생 화면 -->
+        <section id="student-view" class="view active">
+            <h2>오늘 하루는 어땠나요?</h2>
+            <form id="diary-form">
+                <div class="form-group">
+                    <label for="student-name">내 이름</label>
+                    <input type="text" id="student-name" placeholder="이름을 입력해주세요" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>오늘의 기분</label>
+                    <div class="emotion-selector">
+                        <label><input type="radio" name="emotion" value="happy" required> 😆 행복해요</label>
+                        <label><input type="radio" name="emotion" value="good"> 🙂 좋아요</label>
+                        <label><input type="radio" name="emotion" value="soso"> 😐 그저 그래요</label>
+                        <label><input type="radio" name="emotion" value="sad"> 😢 슬퍼요</label>
+                        <label><input type="radio" name="emotion" value="angry"> 😡 화나요</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="diary-content">일기 내용</label>
+                    <textarea id="diary-content" rows="6" placeholder="오늘 있었던 일이나 느낀 점을 자유롭게 적어보세요." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submit-diary-btn">일기장 덮기 (AI 선생님께 보내기)</button>
+            </form>
+
+            <!-- AI 응답을 보여줄 영역 -->
+            <div id="ai-response-area" class="hidden">
+                <h3>🤖 AI 선생님의 답장</h3>
+                <div class="ai-message" id="ai-message-content"></div>
+            </div>
+        </section>
+
+        <!-- 2. 선생님 대시보드 화면 -->
+        <section id="teacher-view" class="view hidden">
+            <h2>선생님 대시보드</h2>
+            <div class="dashboard-controls">
+                <button id="refresh-dashboard-btn">새로고침</button>
+                <button id="clear-all-btn" class="danger-btn">전체 데이터 삭제</button>
+            </div>
+            
+            <div class="dashboard-stats">
+                <!-- 감정 통계 요약이 들어갈 자리 -->
+                <p>학생 감정 통계가 이곳에 표시될 예정입니다.</p>
+            </div>
+
+            <div class="diary-list" id="diary-list-container">
+                <!-- 학생들의 일기 목록이 들어갈 자리 -->
+                <p>아직 작성된 일기가 없습니다.</p>
+            </div>
+        </section>
+
+        <!-- 3. 설정 화면 (API Key 저장) -->
+        <section id="settings-view" class="view hidden">
+            <h2>환경 설정</h2>
+            <p class="settings-desc">AI 기능을 사용하기 위해 발급받은 Gemini API Key를 입력해주세요. 입력된 키는 안전하게 선생님의 컴퓨터(브라우저)에만 저장됩니다.</p>
+            <form id="settings-form">
+                <div class="form-group">
+                    <label for="api-key">Gemini API Key</label>
+                    <input type="password" id="api-key" placeholder="AI_-..." required>
+                </div>
+                <button type="submit" class="submit-btn">저장하기</button>
+            </form>
+            <p id="settings-status-msg"></p>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
