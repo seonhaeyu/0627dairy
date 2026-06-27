@@ -6,7 +6,7 @@ import { collection, query, orderBy, getDocs, deleteDoc, doc } from "firebase/fi
 import { db } from "@/lib/firebase/config";
 
 interface Diary {
-  id: number;
+  id: string;
   date: string;
   name: string;
   emotion: string;
